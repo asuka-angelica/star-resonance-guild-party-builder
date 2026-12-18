@@ -1,6 +1,6 @@
 # コイン亭　ギルチャ編成 B
 
-[一式をダウンロード](https://github.com/asuka-angelica/bpsr.asuka/archive/refs/heads/main.zip)して解凍し、Cointei.html をデスクトップのChromeまたはEdgeで開きます。HTML単体で動き、インストールやネット接続は不要です。Windows版Edgeで検証しました。macOS・Linuxでの動作、ライブ共有は未検証です。
+[一式をダウンロード](https://github.com/asuka-angelica/star-resonance-guild-party-builder/archive/refs/heads/main.zip)して解凍し、Cointei.html をデスクトップのChromeまたはEdgeで開きます。HTML単体で動き、インストールやネット接続は不要です。Windows版Edgeで検証しました。macOS・Linuxでの動作、ライブ共有は未検証です。
 
 [かんたん説明書](はじめに.txt)　／　非公式のギルド向けツールです。実際のチャットログは公開しないでください。
 
