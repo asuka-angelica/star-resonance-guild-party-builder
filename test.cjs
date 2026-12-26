@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),{parse,solve,update,diff}=require('./core')
-for(let [r,words] of Object.entries({D:['DPS','Ｄ','ディー'],T:['タンク','tank','T'],H:['ヒラ','H','ヒーラー','HEALER','D無理、Hなら行ける'],DH:['DorH','D or H','DかH','D優先、Hも可'],THD:['何でも','どれでも','なんでも']}))for(let w of words)assert.equal(parse(w).roles,r,w)
+for(let [r,words] of Object.entries({D:['DPS','Ｄ','ディー','火力'],T:['タンク','tank','T'],H:['ヒラ','H','ヒーラー','HEALER','D無理、Hなら行ける'],DH:['DorH','D or H','DかH','D優先、Hも可'],THD:['何でも','どれでも','なんでも']}))for(let w of words)assert.equal(parse(w).roles,r,w)
 assert.equal(parse('D優先、Hも可').pref,'D')
 for(let s of ['T募集','Tいない？','ヒラ＠1','D無理','参加します','THIRD','DPSできない'])assert.equal(parse(s).roles,'')
 let a=[]

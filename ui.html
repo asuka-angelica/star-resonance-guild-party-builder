@@ -1,22 +1,470 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>コイン亭 | ギルチャ編成</title>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コイン亭｜ギルチャ編成ツール</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eff3f7;color:#20344a;font:14px/1.6 "Yu Gothic UI","Hiragino Sans",sans-serif}header,.row,.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{background:#102942;color:white;padding:16px 4%;border-bottom:3px solid #dfb664}header strong{font-size:21px;letter-spacing:2px}header i{border:2px solid #ffda85;color:#ffda85;width:34px;text-align:center;border-radius:50%;font: bold 24px/30px Georgia}small,.sub{font-size:12px;color:#60768a}header small{color:#c6d9e7;letter-spacing:2px}.push{margin-left:auto}main{width:min(1420px,94%);margin:22px auto}.bar{margin-bottom:18px}.grid{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:16px;align-items:start}section{min-width:0}article{background:white;padding:18px;border-radius:14px;border:1px solid #dce4eb;margin-bottom:16px;box-shadow:0 3px 8px #10294205}h2{font-size:16px;margin:0 0 13px;display:flex;align-items:center;gap:8px}h2:before{content:'';height:16px;width:4px;border-radius:3px;background:#219689}button,select,input,.file{font:inherit;color:inherit;border:1px solid #cfdce6;background:white;padding:7px 10px;border-radius:7px;min-width:0}button,.file,select{cursor:pointer;font-weight:600}button:hover,.file:hover{background:#e6f4f5;color:#125252}button:disabled{opacity:.5;cursor:default}.primary{background:#087a70;color:white;border-color:#087a70}.navy{background:#1b405f;color:white}.row input{flex:1;width:80px}#screen{display:block;width:100%;background:#142e47;border-radius:9px;margin:12px 0;touch-action:none;cursor:crosshair}video{width:100%;max-height:55px;background:#142e47}video[hidden]{display:none}#status{padding:6px 13px;border-radius:20px;background:#294761;font-size:13px}p{margin:9px 0}.metric{font-weight:bold;font-size:22px;margin-right:16px}.metric small{margin-left:6px;font-weight:500}.entry{padding:10px 0;border-top:1px solid #e8eef3;overflow-wrap:anywhere}.entry button,.entry select{padding:3px 7px;font-size:12px}.scroll{max-height:410px;overflow:auto}.role{display:inline-block;text-align:center;min-width:26px;border-radius:6px;font:bold 13px/25px Arial;margin-right:3px}.T{color:#2265aa;background:#dfefff}.H{color:#087965;background:#dbf6ea}.D{color:#b14a33;background:#ffebe3}.team{border:1px solid #d9e4ec;border-radius:10px;margin-bottom:12px;overflow:hidden}.team>div{padding:7px 12px}.team>div:first-child{background:#edf4f9;font-weight:bold}.warn{color:#ad5d0c;background:#fff3dc;padding:6px;border-radius:6px}.empty{padding:24px 0;text-align:center;color:#718597;font-size:13px}.wide{width:100%}#note{color:#12695f;min-height:23px}#roster b{max-width:43%;overflow-wrap:anywhere}summary{cursor:pointer}#review:empty{display:none}#log{max-height:280px}#review{max-height:300px}.field{margin:10px 0}#hint{color:#97601e} @media(max-width:1060px){.grid{grid-template-columns:1fr 1fr}section:last-child{grid-column:1/-1}}@media(max-width:700px){.grid{display:block}header small{display:none}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#f3f6f9;color:#1b2c3d;font:15px/1.6 "Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body.text-large{font-size:17px}
+body.text-large .t-sm{font-size:15px}
+body.text-large .t-xs{font-size:14px}
+.t-sm{font-size:13.5px}
+.t-xs{font-size:12.5px}
+.hidden,[hidden]{display:none !important}
+.shell{width:min(1140px,94%);margin:0 auto;transition:width .18s ease}
+body.is-ocr .shell{width:min(1400px,95%)}
+button,select,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #0d746b;outline-offset:2px}
+
+/* Header */
+header.site-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dfe5ec}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#e6f4f2;color:#0d746b;flex-shrink:0}
+.brand-text{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-width:0}
+.brand-text h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;color:#0f172a;line-height:1.25}
+.brand-text span{color:#64748b;font-weight:500}
+.header-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.seg{display:inline-flex;padding:3px;border-radius:9px;background:#f1f5f9;border:1px solid #e2e8f0}
+.seg button{border:0;background:transparent;color:#475569;padding:6px 12px;border-radius:6px;font-weight:600;cursor:pointer;transition:background .12s,color .12s}
+.seg button:hover{color:#0f172a}
+.seg button.active{background:#fff;color:#0d746b;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+
+/* Buttons & Inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:600;cursor:pointer;transition:background .12s,border-color .12s,color .12s;text-decoration:none}
+.btn:hover:not(:disabled){background:#f8fafc;border-color:#94a3b8;color:#0f172a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-sm{min-height:32px;padding:4px 10px}
+.btn-lg{min-height:42px;padding:8px 18px}
+.btn-primary{background:#0d746b;border-color:#0d746b;color:#fff;font-weight:700}
+.btn-primary:hover:not(:disabled){background:#0a5d56;border-color:#0a5d56;color:#fff}
+.btn-dark{background:#1e293b;border-color:#1e293b;color:#fff;font-weight:600}
+.btn-dark:hover:not(:disabled){background:#334155;border-color:#334155;color:#fff}
+.btn-amber{background:#d97706;border-color:#d97706;color:#fff;font-weight:700}
+.btn-amber:hover:not(:disabled){background:#b45309;border-color:#b45309;color:#fff}
+.btn-danger-soft{color:#475569;border-color:#cbd5e1;background:#fff}
+.btn-danger-soft:hover:not(:disabled){background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+.btn-ghost-danger{color:#64748b;border-color:transparent;background:transparent}
+.btn-ghost-danger:hover:not(:disabled){background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.btn-active{border-color:#0d746b !important;background:#eef8f7 !important;color:#0d746b !important}
+.btn-wide{width:100%}
+.inp,.sel{min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;min-width:0}
+.inp{width:100%}
+.inp::placeholder{color:#94a3b8}
+.sel{cursor:pointer;font-weight:600}
+
+/* Main & Summary Bar */
+main{flex:1;padding:20px 0 28px}
+.summary-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #dfe5ec}
+.metrics{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.metric-item{display:inline-flex;align-items:baseline;gap:6px}
+.metric-num{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:#0f172a;line-height:1}
+.metric-label{color:#64748b;font-weight:500}
+.summary-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+/* Grid */
+.grid{display:grid;gap:20px;align-items:start;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.grid.mode-ocr{grid-template-columns:minmax(0,1.02fr) minmax(0,1.06fr) minmax(0,.92fr)}
+section{min-width:0;display:flex;flex-direction:column;gap:16px}
+@media (min-width:781px){.col-teams{position:sticky;top:76px}}
+@media (max-width:1120px){.grid.mode-ocr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid.mode-ocr .col-teams{grid-column:1/-1;position:static}}
+@media (max-width:780px){.grid,.grid.mode-ocr{grid-template-columns:1fr}.col-teams{position:static}}
+
+/* Cards */
+.card{background:#fff;border:1px solid #dfe5ec;border-radius:12px;padding:18px 20px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.card-head h2{margin:0;font-size:16px;font-weight:700;color:#0f172a;display:flex;align-items:center;gap:8px}
+.sub-text{margin:0 0 12px;color:#64748b}
+.count-pill{display:inline-flex;align-items:center;justify-content:center;min-width:24px;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#475569;font-weight:700}
+
+/* Status Pill */
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-weight:600;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#94a3b8;flex-shrink:0}
+.status-ready{background:#eef8f7;color:#0c5e57;border-color:#b5ddd9}
+.status-ready .status-dot{background:#0d746b}
+.status-running{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.status-running .status-dot{background:#10b981}
+
+/* Role Badges & Toggles */
+.role{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 7px;border-radius:6px;font-weight:700;font-size:13px;line-height:1}
+.T{background:#e1effe;color:#1a56db;border:1px solid #bfdbfe}
+.H{background:#def7ec;color:#046c4e;border:1px solid #a7f3d0}
+.D{background:#feecdc;color:#b43403;border:1px solid #fbd5b5}
+.pref-tag{font-size:11.5px;font-weight:700;color:#92400e;background:#fef3c7;padding:2px 6px;border-radius:5px}
+
+.add-fields{display:grid;grid-template-columns:5fr 7fr;gap:10px;margin-bottom:12px}
+@media (max-width:560px){.add-fields{grid-template-columns:1fr}}
+.field-label{display:block;font-weight:600;color:#475569;margin-bottom:4px}
+.add-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.role-picks{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.role-toggle{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 11px;border-radius:8px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-weight:600;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.role-toggle:hover{background:#f8fafc;border-color:#94a3b8}
+.role-toggle[aria-pressed="true"].rt-T{background:#e1effe;border-color:#2563eb;color:#1e40af}
+.role-toggle[aria-pressed="true"].rt-H{background:#def7ec;border-color:#059669;color:#065f46}
+.role-toggle[aria-pressed="true"].rt-D{background:#feecdc;border-color:#ea580c;color:#9a3412}
+
+/* Scroll Visibility System */
+.scroll-wrap{position:relative}
+.scroll-box{overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;padding-right:6px}
+@supports not selector(::-webkit-scrollbar){.scroll-box{scrollbar-width:auto;scrollbar-color:#94a3b8 #eef2f6}}
+.scroll-box::-webkit-scrollbar{width:11px}
+.scroll-box::-webkit-scrollbar-track{background:#eef2f6;border-radius:999px}
+.scroll-box::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:999px;border:2px solid #eef2f6}
+.scroll-box::-webkit-scrollbar-thumb:hover{background:#64748b}
+.roster-scroll{max-height:400px}
+.roster-scroll.is-expanded{max-height:none;overflow-y:visible;padding-right:0}
+.review-scroll{max-height:380px}
+.log-scroll{max-height:280px}
+.scroll-wrap::before,.scroll-wrap::after{content:"";position:absolute;left:0;right:14px;height:26px;pointer-events:none;opacity:0;transition:opacity .16s ease;z-index:2}
+.scroll-wrap::before{top:0;background:linear-gradient(to bottom,rgba(255,255,255,.96),rgba(255,255,255,0));border-top:1px solid #cbd5e1}
+.scroll-wrap::after{bottom:0;background:linear-gradient(to top,rgba(255,255,255,.98) 20%,rgba(255,255,255,0))}
+.scroll-wrap.amber-fade::before{background:linear-gradient(to bottom,rgba(255,251,235,.96),rgba(255,251,235,0));border-top-color:#fcd34d}
+.scroll-wrap.amber-fade::after{background:linear-gradient(to top,rgba(255,251,235,.98) 20%,rgba(255,251,235,0))}
+.scroll-wrap.can-scroll-up::before,.scroll-wrap.can-scroll-down::after{opacity:1}
+.scroll-more{margin-top:8px;width:100%;padding:7px 10px;border:0;border-radius:8px;background:#eef2f6;color:#334155;font-weight:600;cursor:pointer}
+.scroll-more:hover{background:#e2e8f0}
+.scroll-more-amber{background:#fef3c7;color:#78350f}
+.scroll-more-amber:hover{background:#fde68a}
+
+/* Roster Rows & Inline Edit */
+.entry{padding:10px 4px;border-top:1px solid #eef2f6;overflow-wrap:anywhere}
+.entry:first-child{border-top:0}
+.roster-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.roster-row:hover{background:#f8fafc;border-radius:8px}
+.roster-idx{width:24px;text-align:right;color:#94a3b8;font-variant-numeric:tabular-nums;flex-shrink:0}
+.roster-name{font-weight:700;color:#0f172a;min-width:80px;flex:1;overflow-wrap:anywhere}
+.roster-roles{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.roster-ctrl{display:flex;align-items:center;gap:6px;margin-left:auto;flex-shrink:0}
+.roster-ctrl .sel{min-height:32px;padding:3px 8px}
+.inline-edit{padding:12px;margin:4px 0;border-radius:9px;background:#f0f9f8;border:1px solid #b5ddd9;display:flex;flex-direction:column;gap:10px}
+.inline-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:540px){.inline-edit-grid{grid-template-columns:1fr}}
+.inline-edit-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+
+/* Review Alert Card */
+.review-card{background:#fffbeb;border:1px solid #f59e0b;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.review-card .card-head h2{color:#78350f}
+.review-card .count-pill{background:#fde68a;color:#78350f}
+.review-sub{margin:0 0 12px;color:#78350f}
+.review-item{background:#fff;border:1px solid #fcd34d;border-radius:9px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:9px}
+.review-item:last-child{margin-bottom:0}
+.review-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.review-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:5px;background:#fef3c7;color:#92400e;font-weight:700}
+.review-orig{padding:6px 10px;border-radius:7px;background:#f8fafc;border:1px solid #e2e8f0;color:#1e293b;overflow-wrap:anywhere}
+.rev-sample{display:block;max-width:100%;border-radius:6px;border:1px solid #e2e8f0}
+.rev-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:540px){.rev-inputs{grid-template-columns:1fr}}
+.rev-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.rev-quicks{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.rev-quick{min-height:28px;padding:2px 8px;border-radius:6px;border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-weight:700;cursor:pointer}
+.rev-quick:hover{background:#e2e8f0}
+.rev-btns{display:flex;align-items:center;gap:6px;margin-left:auto}
+
+/* OCR Capture Panel */
+.ocr-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#screen{display:block;width:100%;background:#172a3e;border-radius:9px;touch-action:none;cursor:crosshair}
+video{width:100%;max-height:60px;background:#172a3e;border-radius:6px;margin-top:8px}
+#note{margin:10px 0 12px;color:#0d746b;font-weight:600;min-height:22px}
+.ocr-settings{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:9px;background:#f8fafc;border:1px solid #e2e8f0;margin-bottom:12px}
+.ocr-settings label{display:inline-flex;align-items:center;gap:6px;color:#475569;font-weight:600}
+.ocr-settings input[type="number"]{width:74px;min-height:34px;padding:4px 8px}
+.ocr-settings .sel{min-height:34px;padding:4px 8px}
+.ocr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.push{margin-left:auto}
+
+/* Collapsible Logs */
+.log-details{background:#fff;border:1px solid #dfe5ec;border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.log-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px;cursor:pointer;font-weight:700;color:#1e293b}
+.log-details summary::-webkit-details-marker{display:none}
+.log-details summary .caret{display:inline-block;color:#94a3b8;transition:transform .15s;margin-right:6px}
+.log-details[open] summary .caret{transform:rotate(90deg)}
+.log-body{padding:0 18px 16px;border-top:1px solid #eef2f6}
+.log-meta{display:flex;justify-content:space-between;gap:8px;color:#64748b}
+
+/* Teams & Waiting */
+.teams-list{display:flex;flex-direction:column;gap:12px}
+.team{border:1px solid #dfe5ec;border-radius:10px;overflow:hidden;background:#fff}
+.team.is-warn{border-color:#f59e0b}
+.team-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0f172a}
+.team.is-warn .team-head{background:#fffbeb;border-bottom-color:#fde68a}
+.team-tag{padding:2px 8px;border-radius:999px;font-weight:600}
+.tag-ok{background:#dcfce7;color:#166534}
+.tag-warn{background:#fde68a;color:#78350f}
+.team-member{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid #f1f5f9}
+.team-member:first-of-type{border-top:0}
+.team-member-name{font-weight:600;color:#0f172a;overflow-wrap:anywhere}
+.lock-tag{margin-left:auto;font-size:11.5px;color:#475569;background:#f1f5f9;padding:2px 7px;border-radius:5px}
+.hint-box{margin-top:14px;padding:12px 14px;border-radius:9px;background:#fffbeb;border:1px solid #fcd34d;color:#78350f}
+.hint-box p{margin:0;font-weight:600}
+.hint-box button{margin-top:10px}
+.copy-area{margin-top:16px;padding-top:14px;border-top:1px solid #eef2f6;display:flex;flex-direction:column;gap:8px}
+.copy-feedback{margin:0;text-align:center;color:#0d746b;font-weight:600}
+.copy-preview summary{color:#64748b;cursor:pointer;user-select:none}
+.copy-preview summary:hover{color:#1e293b}
+.copy-preview pre{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;color:#334155;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.wait-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wait-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:600;color:#1e293b}
+.wait-chip span{color:#64748b;font-weight:500}
+.empty{padding:28px 12px;text-align:center;color:#64748b;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc}
+
+/* Footer */
+footer.site-footer{margin-top:auto;border-top:1px solid #dfe5ec;background:rgba(255,255,255,.78)}
+.footer-inner{padding:18px 0;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;color:#64748b}
+.footer-inner p{margin:0;line-height:1.7}
+.footer-licenses summary{cursor:pointer;font-weight:600;color:#475569;user-select:none}
+.footer-licenses summary:hover{color:#0f172a}
+.footer-licenses pre{margin:10px 0 0;padding:12px;max-height:260px;overflow:auto;max-width:min(700px,90vw);border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;color:#334155;font-size:11.5px;white-space:pre-wrap;text-align:left}
+
+/* Dialogs */
+dialog{border:0;padding:0;border-radius:14px;box-shadow:0 20px 50px rgba(15,23,42,.24);max-width:580px;width:calc(100% - 32px);background:#fff;color:#1b2c3d}
+dialog::backdrop{background:rgba(15,23,42,.45)}
+.dlg-body{padding:22px 24px}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid #e2e8f0}
+.dlg-head h2{margin:0;font-size:18px;font-weight:700;color:#0f172a}
+.guide-text{white-space:pre-line;line-height:1.85;color:#334155}
+.settings-group{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.settings-check{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:9px;background:#f8fafc;border:1px solid #e2e8f0;cursor:pointer}
+.settings-check input{margin-top:4px;width:16px;height:16px;accent-color:#0d746b;flex-shrink:0}
+.dlg-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid #e2e8f0}
 </style>
-<header><i>C</i><strong>コイン亭</strong><small>GUILD PARTY</small>　ギルチャ編成<span class="push" id="status">●　受付前</span></header>
-<main><div class="bar"><div id="metrics"></div><button class="push" id="demo">サンプル再生</button><button id="reset">クリア</button><button class="primary" id="start">▶　受付開始</button></div>
-<details style="background:white;border:1px solid #ccdfdf;border-radius:10px;padding:11px 16px;margin-bottom:16px"><summary style="color:#087a70;font-weight:bold">かんたん説明書　｜　初めての人はここを押す</summary><div style="white-space:pre-line;line-height:1.8">{{guide}}</div></details>
-<div class="grid"><section><article><h2>チャットの取り込み</h2>
-<div class="row"><label class="file">＋ 動画・画像<input type="file" id="file" accept="video/*,image/*" hidden></label><button id="share">ウィンドウ選択</button><button id="off" hidden>切断</button></div>
-<canvas id="screen" width="800" height="450"></canvas><video id="video" controls muted playsinline hidden></video>
-<div class="row field"><select id="mode"><option>通常画面</option><option>ソーシャル・ギルド</option></select><small>UI倍率</small><input id="scale" type="number" min="40" max="300" value="100">%</div>
-<div class="row"><button id="preset">標準枠</button><button id="verify">枠を確定</button><button id="read" class="navy">試し読み</button></div>
-<p id="note"></p><small>吹き出し全体を囲むようにドラッグ。受付開始時の既存ログは除外します。映らなかった発言は復元できません。</small>
-</article><article><h2>読み取りログ<button class="push" id="save">JSON保存</button></h2><div class="scroll" id="log"></div></article></section>
-<section><article><h2>参加者と候補ロール</h2>
-<form id="add"><div class="row"><input id="who" placeholder="キャラ名" required><input id="msg" placeholder="D or H" required><button class="primary">登録</button></div></form>
-<p class="sub">名前と発言を入力。同名で希望を更新できます。</p>
-<div id="roster" class="scroll"></div></article>
-<article><h2>要確認 <span id="count"></span></h2><small>OCR結果は確認後に反映します。名前と発言を修正できます。</small><div class="scroll" id="review"></div></article></section>
-<section><article><h2>編成案 <button id="refresh" class="push">再計算</button></h2><p class="sub">1 PT ／ タンク 1 ・ ヒーラー 1 ・ DPS 3</p><div id="teams"></div><div id="hint"></div><div class="row field"><button id="approve" hidden>仮編成を確定</button><button id="copy" class="navy">編成をコピー</button></div></article><article><h2>待機</h2><div id="wait"></div></article></section></div>
-<small>ローカル処理　／　ゲーム操作・自動送信なし　／　画面を閉じると名簿とログは消去されます。</small></main>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="3.5"></circle>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.63a3.5 3.5 0 0 1 0 6.74"></path>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1 id="brandTitle">コイン亭</h1>
+        <span id="brandSub" class="t-xs">ギルチャ編成ツール</span>
+      </div>
+    </div>
+
+    <div class="header-tools">
+      <div class="seg" role="group" aria-label="表示モード切替">
+        <button type="button" id="modeManualBtn" class="t-sm active">手入力</button>
+        <button type="button" id="modeOcrBtn" class="t-sm">画面読み取り</button>
+      </div>
+      <button type="button" id="fontToggleBtn" class="btn t-xs" title="文字の大きさを切り替え">文字：標準</button>
+      <button type="button" id="helpBtn" class="btn t-sm">使い方</button>
+      <button type="button" id="settingsBtn" class="btn t-sm">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>設定</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="summary-bar">
+    <div id="metrics" class="metrics"></div>
+    <div class="summary-actions">
+      <button type="button" id="demo" class="btn t-sm">サンプル再生</button>
+      <button type="button" id="reset" class="btn btn-danger-soft t-sm">名簿をすべて消す</button>
+    </div>
+  </div>
+
+  <div id="workspace" class="grid">
+    <!-- Column 1: 画面読み取り (OCRモード時のみ表示、ファイル読み込みで自動展開) -->
+    <section id="ocrColumn" class="hidden">
+      <article class="card">
+        <div class="card-head">
+          <h2>チャットの取り込み</h2>
+          <span id="status" class="status-pill t-xs"><span id="statusDot" class="status-dot"></span><span id="statusText">受付前</span></span>
+        </div>
+
+        <div class="ocr-btns">
+          <label class="btn t-sm">＋ 動画・画像<input type="file" id="file" accept="video/*,image/*" hidden></label>
+          <button type="button" id="share" class="btn t-sm">ウィンドウ選択</button>
+          <button type="button" id="off" class="btn btn-danger-soft t-sm" hidden>切断</button>
+        </div>
+
+        <canvas id="screen" width="800" height="450"></canvas>
+        <video id="video" controls muted playsinline hidden></video>
+        <p id="note" class="t-sm"></p>
+
+        <div class="ocr-settings">
+          <select id="mode" class="sel t-sm" aria-label="画面の種類">
+            <option>通常画面</option>
+            <option>ソーシャル・ギルド</option>
+          </select>
+          <label class="t-xs">UI倍率<input id="scale" class="inp t-sm" type="number" min="40" max="300" value="100">%</label>
+          <button type="button" id="preset" class="btn btn-sm t-xs push">標準枠に戻す</button>
+        </div>
+
+        <div class="ocr-actions">
+          <button type="button" id="verify" class="btn t-sm">枠を確定</button>
+          <button type="button" id="read" class="btn btn-dark t-sm">試し読み</button>
+          <button type="button" id="start" class="btn btn-primary t-sm push">受付開始</button>
+        </div>
+
+        <p class="t-xs sub-text" style="margin:12px 0 0">吹き出し全体を囲むようにドラッグしてください。受付開始時の既存ログは自動で除外します。映らなかった発言は復元できません。</p>
+      </article>
+
+      <details class="log-details">
+        <summary>
+          <span><span class="caret">▸</span>読み取りログ <span id="logCount" class="count-pill t-xs">0件</span></span>
+          <button type="button" id="save" class="btn btn-sm t-xs">JSON保存</button>
+        </summary>
+        <div class="log-body">
+          <div class="scroll-wrap" data-scroll-wrap>
+            <div id="log" class="scroll-box log-scroll"></div>
+          </div>
+          <button type="button" data-scroll-more="log" class="scroll-more t-xs hidden">↓ 下に続きがあります（押してスクロール）</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- Column 2: 要確認 + 参加者追加 + 参加者名簿 -->
+    <section>
+      <article id="reviewCard" class="review-card hidden">
+        <div class="card-head">
+          <h2>要確認 <span id="count" class="count-pill t-xs">0</span></h2>
+          <span class="t-xs" style="color:#92400e;font-weight:600">確認後に名簿へ反映されます</span>
+        </div>
+        <p class="t-xs review-sub">役割が自動判定できなかった発言やOCR結果です。名前と役割を確認・修正して「名簿へ反映」を押してください。</p>
+        <div class="scroll-wrap amber-fade" data-scroll-wrap>
+          <div id="review" class="scroll-box review-scroll"></div>
+        </div>
+        <button type="button" data-scroll-more="review" class="scroll-more scroll-more-amber t-xs hidden">↓ 下に未確認の項目があります（押してスクロール）</button>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>参加者を追加</h2>
+        </div>
+        <form id="add">
+          <div class="add-fields">
+            <div>
+              <label for="who" class="field-label t-xs">キャラ名</label>
+              <input id="who" class="inp" placeholder="例：冒険者01" required>
+            </div>
+            <div>
+              <label for="msg" class="field-label t-xs">希望する役割（ボタンでも文字でもOK）</label>
+              <input id="msg" class="inp" placeholder="例：D/H、タンク、D優先、Hも可" required>
+            </div>
+          </div>
+          <div class="add-actions">
+            <div class="role-picks" role="group" aria-label="役割の簡単選択">
+              <button type="button" class="role-toggle rt-T t-sm" data-pick="T" aria-pressed="false"><span class="role T">T</span>タンク</button>
+              <button type="button" class="role-toggle rt-H t-sm" data-pick="H" aria-pressed="false"><span class="role H">H</span>ヒラ</button>
+              <button type="button" class="role-toggle rt-D t-sm" data-pick="D" aria-pressed="false"><span class="role D">D</span>火力</button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">名簿に追加</button>
+          </div>
+        </form>
+        <p class="t-xs sub-text" style="margin:12px 0 0">同じキャラ名で追加すると希望を上書きできます。「辞退」と入力すると名簿から外れます。</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 style="display:inline-flex;align-items:baseline;gap:8px;margin-right:10px">参加者名簿 <span id="rosterCount" class="t-sm" style="color:#64748b;font-weight:600">0人</span></h2>
+            <span class="t-xs" style="color:#64748b">T タンク ／ H ヒラ ／ D 火力</span>
+          </div>
+          <button type="button" id="toggleRosterExpand" class="btn btn-sm t-xs">すべて表示</button>
+        </div>
+        <div class="scroll-wrap" data-scroll-wrap>
+          <div id="roster" class="scroll-box roster-scroll"></div>
+        </div>
+        <button type="button" data-scroll-more="roster" class="scroll-more t-xs hidden">↓ 下に続きがあります（押してスクロール）</button>
+      </article>
+    </section>
+
+    <!-- Column 3: 編成案 + 待機 -->
+    <section class="col-teams">
+      <article class="card">
+        <div class="card-head">
+          <h2>編成案</h2>
+          <button type="button" id="refresh" class="btn btn-sm t-xs">再計算</button>
+        </div>
+        <p class="t-xs sub-text">1チーム5人（タンク1・ヒラ1・火力3）を目標に自動計算します</p>
+        <div id="teams" class="teams-list"></div>
+        <div id="hintBox" class="hint-box hidden">
+          <p id="hint" class="t-sm"></p>
+          <button type="button" id="approve" class="btn btn-amber t-sm" hidden>不足を確認して仮編成を確定する</button>
+        </div>
+        <div class="copy-area">
+          <button type="button" id="copy" class="btn btn-primary btn-lg btn-wide">編成をコピーする</button>
+          <p id="copyFeedback" class="copy-feedback t-xs hidden"></p>
+          <details id="previewDetails" class="copy-preview">
+            <summary class="t-xs">コピーされるチャット文を確認</summary>
+            <pre id="copyPreview" class="t-xs"></pre>
+          </details>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>待機メンバー</h2>
+          <span id="waitHint" class="t-xs" style="color:#64748b"></span>
+        </div>
+        <div id="wait"></div>
+      </article>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner t-xs">
+    <p>すべての処理はお使いのパソコン内で完結します。ゲームの自動操作や外部送信は行いません。<br>画面を閉じると名簿とログは消去されます。</p>
+    {{licenses}}
+  </div>
+</footer>
+
+<dialog id="helpDialog">
+  <div class="dlg-body">
+    <div class="dlg-head">
+      <h2 id="helpTitle">コイン亭 かんたん説明書</h2>
+      <button type="button" id="closeHelpBtn" class="btn btn-sm t-sm">閉じる</button>
+    </div>
+    <div class="guide-text t-sm">{{guide}}</div>
+  </div>
+</dialog>
+
+<dialog id="settingsDialog">
+  <form id="settingsForm" class="dlg-body">
+    <div class="dlg-head">
+      <h2>設定</h2>
+      <button type="button" id="closeSettingsBtn" class="btn btn-sm t-sm">閉じる</button>
+    </div>
+    <div class="settings-group">
+      <div>
+        <label for="settingBrandName" class="field-label t-sm">ギルド名・ツール名</label>
+        <input id="settingBrandName" class="inp" type="text" maxlength="40" placeholder="例：コイン亭（空欄にするとサブタイトルのみ表示）">
+        <p class="t-xs sub-text" style="margin:6px 0 0">ヘッダーやタブ名、説明書の見出しに反映され、このブラウザに保存されます。</p>
+      </div>
+      <div>
+        <label for="settingBrandSub" class="field-label t-sm">サブタイトル（任意）</label>
+        <input id="settingBrandSub" class="inp" type="text" maxlength="40" placeholder="例：ギルチャ編成ツール">
+      </div>
+      <label class="settings-check">
+        <input id="settingCopyHeader" type="checkbox">
+        <span class="t-sm">
+          <strong>コピーする編成文の先頭にギルド名を入れる</strong><br>
+          <span class="t-xs" style="color:#64748b">オンにすると「【ギルド名】」が1行目に追加されます</span>
+        </span>
+      </label>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" id="resetSettingsBtn" class="btn t-sm">初期値に戻す（コイン亭）</button>
+      <button type="submit" class="btn btn-primary t-sm">保存して閉じる</button>
+    </div>
+  </form>
+</dialog>
+
+{{script}}
+</body>
+</html>

@@ -3,7 +3,7 @@ function parse(raw){
  const result=(intent,roles='',pref='')=>({intent,roles,pref,normalizedText:s})
  if(/[?？]|募集|いない|@|足り|いますか|必要/.test(s))return result('募集・質問')
  if(/^(やっぱり?|今回は)?(辞退|抜けます|キャンセル)(します)?[!。]*$/.test(s))return result('辞退')
- let t=s.replace(/HEALER|ヒーラー|ヒラ/g,'H').replace(/TANK|タンク/g,'T').replace(/DPS|ディー/g,'D').replace(/[!。〜~]+$/,'')
+ let t=s.replace(/HEALER|ヒーラー|ヒラ/g,'H').replace(/TANK|タンク/g,'T').replace(/DPS|ディー|火力/g,'D').replace(/[!。〜~]+$/,'')
  if(/^(なんでも|何でも|どれでも)(OK|可|いけます)?$/.test(t))return result('参加','THD')
  let m=t.match(/^([THD])(無理|不可)[、,]([THD])なら(行ける|いける|行けます)$/)
  if(m&&m[1]!=m[3])return result('参加',m[3])

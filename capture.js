@@ -1,10 +1,10 @@
 const view=$('screen'),video=$('video'),ctx=view.getContext('2d'),note=s=>$('note').textContent=s,social=()=>$('mode').selectedIndex===1
 let src,stream,url,rect,valid=false,drag,old=[],busy=false,stamp='',profile,liveAt=0
 function stop(msg=''){
- generation++;run=false;video.pause();$('start').textContent='▶　受付開始';$('status').textContent='●　受付停止';if(msg)note(msg)
+ generation++;run=false;video.pause();$('start').textContent='受付開始';setStatus(valid?'準備完了':'受付停止',valid?'ready':'idle');if(msg)note(msg)
 }
 function detach(){
- stop();stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.removeAttribute('src');video.hidden=true;src=null;profile=null;valid=false;$('off').hidden=true;if(url)URL.revokeObjectURL(url);draw()
+ stop();stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.removeAttribute('src');video.hidden=true;src=null;profile=null;valid=false;$('off').hidden=true;if(url)URL.revokeObjectURL(url);setStatus('待機中','idle');draw()
 }
 function preset(useSaved=false){
  stop();valid=false
@@ -13,22 +13,23 @@ function preset(useSaved=false){
   let a=JSON.parse(localStorage.getItem('cointei-'+social()))
   if(a){rect=a.rect;$('scale').value=a.scale}
  }catch{}
+ setStatus(src?'枠未確定':'待機中','idle')
  note('枠とUI倍率を確認し「枠を確定」を押してください。');draw()
 }
 function size(){return src===video?[video.videoWidth,video.videoHeight]:[src.naturalWidth,src.naturalHeight]}
 function load(){
  let [w,h]=size();if(!w)return
- view.width=w;view.height=h;profile=[w,h];preset(true);$('off').hidden=false
+ view.width=w;view.height=h;profile=[w,h];preset(true);$('off').hidden=false;setMode(true,false)
 }
 function draw(){
  let {width:w,height:h}=view
- if(!src){
-  ctx.fillStyle='#142e47';ctx.fillRect(0,0,w,h);ctx.fillStyle='#a5c6db';ctx.textAlign='center';ctx.font='28px sans-serif';ctx.fillText('動画・画像を選択してください',w/2,h/2);return
+ if(!src||!rect){
+  ctx.fillStyle='#172a3e';ctx.fillRect(0,0,w,h);ctx.fillStyle='#a5c6db';ctx.textAlign='center';ctx.font='600 22px sans-serif';ctx.fillText('動画・画像を選ぶか、ウィンドウ選択を押してください',w/2,h/2);return
  }
  ctx.drawImage(src,0,0,w,h)
  let [x,y,a,b]=rect.map((v,i)=>v*(i%2?h:w))
  ctx.fillStyle='#0c1c3055';ctx.beginPath();ctx.rect(0,0,w,h);ctx.rect(x,y,a,b);ctx.fill('evenodd')
- ctx.lineWidth=w/240;ctx.strokeStyle=valid?'#41f6b6':'#ffd470';ctx.strokeRect(x,y,a,b)
+ ctx.lineWidth=w/240;ctx.strokeStyle=valid?'#34d399':'#fbbf24';ctx.strokeRect(x,y,a,b)
 }
 $('off').onclick=detach
 $('file').onchange=async e=>{
@@ -54,16 +55,16 @@ $('share').onclick=async()=>{
  }catch{detach();note('共有をキャンセル、または非対応です。動画を選択できます。')}
 }
 $('preset').onclick=()=>preset();$('mode').onchange=()=>preset(true)
-$('scale').oninput=()=>{valid=false;stop('枠の再確認が必要です');draw()}
+$('scale').oninput=()=>{valid=false;stop('枠の再確認が必要です');setStatus('枠未確定','idle');draw()}
 function point(e){let a=view.getBoundingClientRect();return [(e.clientX-a.left)/a.width,(e.clientY-a.top)/a.height].map(v=>Math.max(0,Math.min(1,v)))}
 view.onpointerdown=e=>{if(!src)return;stop();drag=point(e);view.setPointerCapture(e.pointerId)}
-view.onpointermove=e=>{if(!drag)return;let [x,y]=point(e),[a,b]=drag;if(Math.abs(x-a)<.02||Math.abs(y-b)<.02)return;rect=[Math.min(x,a),Math.min(y,b),Math.abs(x-a),Math.abs(y-b)];valid=false;draw();note('枠を確定してください')}
+view.onpointermove=e=>{if(!drag)return;let [x,y]=point(e),[a,b]=drag;if(Math.abs(x-a)<.02||Math.abs(y-b)<.02)return;rect=[Math.min(x,a),Math.min(y,b),Math.abs(x-a),Math.abs(y-b)];valid=false;setStatus('枠未確定','idle');draw();note('枠を確定してください')}
 view.onpointerup=view.onpointercancel=()=>drag=null
 $('verify').onclick=()=>{
  if(!src||!profile)return note('動画または画像を選択してください')
  if(!$('scale').value||!$('scale').checkValidity())return note('UI倍率は40～300%です')
  valid=true;try{localStorage.setItem('cointei-'+social(),JSON.stringify({rect,scale:+$('scale').value,profile,aspect:profile[0]/profile[1]}))}catch{}
- draw();note(profile.join(' × ')+'　枠を確定しました')
+ setStatus('準備完了','ready');draw();note(profile.join(' × ')+'　枠を確定しました')
 }
 function frameData(){
  let [w,h]=size()
@@ -106,8 +107,8 @@ $('start').onclick=async()=>{
  if(run){stop();return}
  if(busy)return note('読み取り完了をお待ちください')
  if(src&&!valid)return note('枠を確定してください')
- if(logs.length&&!confirm('今の名簿を引き継いで受付を再開しますか？ 新規の場合はクリアしてください。'))return
- let g=++generation;run=true;$('status').textContent=src?'●　受付中':'●　手入力受付中';$('start').textContent='■　受付終了'
+ if(logs.length&&!confirm('今の名簿を引き継いで受付を再開しますか？ 新規の場合は名簿を消してください。'))return
+ let g=++generation;run=true;setStatus(src?'受付中':'手入力受付中','running');$('start').textContent='受付終了'
  if(!src)return
  if(stream){liveAt=performance.now();await video.play()}
  await scan(true)
@@ -123,4 +124,5 @@ $('start').onclick=async()=>{
   if(g===generation)stop('録画の最後まで確認しました')
  }
 }
-render();draw();note('手入力・サンプルは映像なしで使えます。')
+try{setMode(localStorage.getItem('cointei-mode')==='ocr',false)}catch{setMode(false,false)}
+render();draw();note('動画・画像を選ぶか、ウィンドウ選択で画面を読み取れます。')
