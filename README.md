@@ -53,3 +53,8 @@ npm run build
 ~~~
 
 PlaywrightとEdgeがある環境では、node smoke.cjs でブラウザーの動作を確認し、sample.png と preview.png を再生成できます。
+
+---
+
+*本ツールは非公式のファンメイドツールであり、ゲーム運営・権利元とは一切関係ありません。『ブループロトコル：スターレゾナンス（BLUE PROTOCOL: STAR RESONANCE）』に関する著作権・商標権その他一切の権利は各権利者に帰属します。*
+*ライセンス：[MIT License](LICENSE)*
